@@ -1,0 +1,6 @@
+{
+  "name":"flylink-signal","type":"module","private":true,
+  "scripts":{"start":"node src/server.ts","test":"node --test test/*.ts","check":"node node_modules/typescript/bin/tsc --noEmit"},
+  "dependencies":{"ws":"^8.18.3"},
+  "devDependencies":{"@types/ws":"^8.18.1","@types/node":"^24.0.0","typescript":"^5.9.2"}
+}

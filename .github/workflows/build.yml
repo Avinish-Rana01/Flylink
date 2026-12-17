@@ -1,0 +1,40 @@
+name: Flylink checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          cache: true
+      - run: npm ci --prefix backend
+      - run: npm run check --prefix backend
+      - run: npm test --prefix backend
+      - run: flutter pub get
+        working-directory: app
+      - run: flutter analyze
+        working-directory: app
+      - run: flutter test
+        working-directory: app
+      - run: flutter build apk --debug
+        working-directory: app
+      - run: flutter build windows --release
+        working-directory: app
+      - run: iscc packaging/Flylink.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flylink-test-builds
+          path: |
+            dist/Flylink-Setup.exe
+            app/build/app/outputs/flutter-apk/app-debug.apk

@@ -1,0 +1,6 @@
+{$DOMAIN} {
+  reverse_proxy /pair 127.0.0.1:8787 {
+    header_up X-Real-IP {remote_host}
+  }
+  reverse_proxy /health 127.0.0.1:8787
+}

@@ -1,0 +1,12 @@
+node_modules/
+.kotlin/
+.cxx/
+.env
+*.jks
+*.pfx
+*.keystore
+key.properties
+dist/
+*.log
+*.msix
+*.apk

@@ -1,0 +1,11 @@
+dev.flylink.companion
+color accent
+color card
+color danger
+color ink
+color meta
+color shell
+color success
+color well
+drawable flylink
+style StudioTheme

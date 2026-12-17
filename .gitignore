@@ -10,3 +10,10 @@ dist/
 *.log
 *.msix
 *.apk
+out/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+studio/FlylinkStudio/Assets/flylink.ico

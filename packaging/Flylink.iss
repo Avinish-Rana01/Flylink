@@ -1,19 +1,29 @@
 [Setup]
-AppName=Flylink
-AppId=dev.flylink.desktop
+AppId={{474CCD4C-44B6-44BE-88EA-2A75150EA87E}
+AppName=Flylink Studio
 AppVersion=1.0.0
-DefaultDirName={localappdata}\Programs\Flylink
+DefaultDirName={localappdata}\Programs\Flylink Studio
+DefaultGroupName=Flylink Studio
+DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-OutputDir=..\dist
-OutputBaseFilename=Flylink-Setup
-Compression=lzma2
+MinVersion=10.0
+WizardStyle=modern
+Compression=lzma2/fast
 SolidCompression=yes
-UninstallDisplayIcon={app}\flylink.exe
+OutputDir=..\dist\Studio
+OutputBaseFilename=Flylink-Setup
+SetupIconFile=..\studio\FlylinkStudio\Assets\flylink.ico
+UninstallDisplayIcon={app}\FlylinkStudio.exe
+CloseApplicationsFilter=FlylinkStudio.exe
+
 [Files]
-Source: "..\app\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+Source: "..\out\studio\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion; Excludes: "*.pdb"
+[Tasks]
+Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
 [Icons]
-Name: "{userprograms}\Flylink"; Filename: "{app}\flylink.exe"
+Name: "{autoprograms}\Flylink Studio"; Filename: "{app}\FlylinkStudio.exe"
+Name: "{autodesktop}\Flylink Studio"; Filename: "{app}\FlylinkStudio.exe"; Tasks: desktopicon
 [Run]
-Filename: "{app}\flylink.exe"; Description: "Launch Flylink"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\FlylinkStudio.exe"; Description: "Launch Flylink Studio"; Flags: nowait postinstall skipifsilent

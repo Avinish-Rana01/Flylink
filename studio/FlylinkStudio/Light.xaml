@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Shell" Color="#EBEBED"/>
+  <SolidColorBrush x:Key="Canvas" Color="#F5F5F6"/>
+  <SolidColorBrush x:Key="Edge" Color="#DBDBDF"/>
+  <SolidColorBrush x:Key="Card" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Hair" Color="#DFDFE4"/>
+  <SolidColorBrush x:Key="Hover" Color="#EEEEF2"/>
+  <SolidColorBrush x:Key="Pill" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="NavHover" Color="#E2E2E6"/>
+  <SolidColorBrush x:Key="Well" Color="#ECECEF"/>
+  <SolidColorBrush x:Key="Segment" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Deep" Color="#E3E3E7"/>
+  <SolidColorBrush x:Key="ButtonFill" Color="#E6E6EA"/>
+  <SolidColorBrush x:Key="ButtonHover" Color="#D9D9DF"/>
+  <SolidColorBrush x:Key="Ink" Color="#19191D"/>
+  <SolidColorBrush x:Key="Label" Color="#333338"/>
+  <SolidColorBrush x:Key="Meta" Color="#646B76"/>
+  <SolidColorBrush x:Key="Accent" Color="#2563EB"/>
+  <SolidColorBrush x:Key="BlueHover" Color="#1D4ED8"/>
+  <SolidColorBrush x:Key="Success" Color="#07825D"/>
+  <SolidColorBrush x:Key="Danger" Color="#CD3434"/>
+  <SolidColorBrush x:Key="Warning" Color="#B35304"/>
+  <SolidColorBrush x:Key="Off" Color="#A8A8B0"/>
+  <SolidColorBrush x:Key="Thumb" Color="#B8B8BF"/>
+  <SolidColorBrush x:Key="ThumbHover" Color="#94949D"/>
+</ResourceDictionary>

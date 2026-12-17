@@ -1,62 +1,65 @@
-# Flylink
+# Flylink Studio
 
-Flutter companion for one Android phone and one Windows PC. This is a development build. The desktop application, live capture and public internet hosting need validation on real systems before distribution.
+Windows desktop console for Android game capture, monitoring, recording and OBS. Runs locally with USB debugging or Android Wireless debugging. No Flylink phone app, account, relay or watermark is required. This is a development build.
 
-## Try it
+## Start a session
 
-1. Open Flylink on both devices. On Windows select **Show QR code**. On the phone choose **Pair device** and select the nearby PC or scan the QR. The local QR contains a private IPv4 address and port. Choose the right adapter on a multi-network PC. The PC must accept incoming connections on its private network.
-2. Compare the six verification digits on both devices. If they differ, cancel. Approve on both. Subsequent connections can recognize the saved device. Use Settings → Forget to remove trust. Discovery uses mDNS and connecting requires a route between the two devices.
-3. Paste text or drop files on Home. On Android you can also choose Flylink in the system Share menu. Review the selection in Transfer and send. Accept files on the receiver. To resume after disconnection, pair again and retry the same unchanged file. Partial data is identified by SHA-256. Text stays in memory during the app session. The history database contains metadata, including filenames and device names.
-4. Files land in Downloads/Flylink on Windows or private app documents on Android. Open Android files from History before clearing it. Use Ctrl+O to select files, Ctrl+Enter to send the current draft, Esc to cancel pairing. Right-click the Windows tray icon for Show, Hide or Quit.
-5. For different networks, configure the same secure pairing service in Settings. One device creates an internet code and the other enters or scans it. Codes expire after five minutes. Internet sessions only support notes and files.
+1. On Windows 10/11 x64, open `dist/Studio/Flylink-Setup.exe` or launch `out/studio/FlylinkStudio.exe` from the full published folder. The installer and build folder are local outputs.
+2. On Android 11 or later, enable Developer options and USB debugging. Use a data cable, unlock the phone and approve only a computer you trust. If no device appears, check the cable, USB mode and manufacturer driver. The bundled ADB client shares the local ADB server with other developer tools.
+3. Choose the device, quality and codec in **Studio**. Start with H.264 and 720p60 on slower devices. Choose **Audio only** for sound without a picture. Click **Start session**. A pinned scrcpy server runs temporarily on the selected device. Quality labels are targets. The actual stream follows the device aspect ratio and encoder capabilities.
+4. In OBS, add Window Capture for **Flylink Studio • Gameplay**, disable cursor capture and use Application Audio Capture for FlylinkStudio.exe. Avoid capturing the same sound through Desktop Audio. Test a local recording before going live. OBS handles your YouTube stream.
+5. Minimize the console to the tray during a match. Double-click its icon to return. **End session** stops automatic retries. Revoke debugging authorizations when you no longer trust the computer.
 
-## Gaming and OBS
+## Wireless capture
 
-- **USB** requires a current [official scrcpy installation](https://github.com/Genymobile/scrcpy/blob/master/doc/windows.md) and its bundled dependencies. Put scrcpy.exe on PATH or under tools beside flylink.exe. Authorize one USB debugging device, open Stream on Windows, select the mode and start USB. This delegates capture and playback to scrcpy with remote input disabled. Its audio requires Android 11 or later. Revoke USB debugging authorization when done. Only authorize a computer you trust.
-- **Wi-Fi** starts from Stream on the paired phone. Confirm Android's projection prompt and audio permission. Android 10+ allows playback capture for eligible apps. Some games, calls and protected content may produce silence or blank video. Audio Only creates no virtual display or video encoder and never opens a microphone source. The phone may keep playing sound. Use the persistent Stop action to end sharing.
-- Wi-Fi audio is 48 kHz stereo 16-bit PCM delivered over an encrypted WebRTC data channel to a shared WASAPI stream on the default Windows output. The presets set the initial playback buffer. They do not measure latency. Phone and PC use the same connection for files and streaming, with a smaller outstanding file window during streaming.
-- Wi-Fi video uses MediaCodec AVC. Put [ffplay.exe](https://ffmpeg.org/download.html) on PATH or under tools beside flylink.exe. Select orientation before starting. Restart sharing to reconfigure the capture dimensions. The viewer is external. This path currently has no dedicated A/V clock correction, automatic quality adaptation or guarantee of hardware decoding.
-- Follow the [OBS application audio guide](https://obsproject.com/kb/application-audio-capture-guide). Capture Flylink for Wi-Fi audio and scrcpy for USB. Avoid duplicate Desktop Audio. Use Window Capture for the picture and add your microphone separately. Check the game meter and a local test recording before going live. The app does not access a YouTube account.
+Prefer Android Wireless debugging on a trusted LAN. In **Setup**, enter the address and six-digit code from **Pair device with pairing code**. After pairing, use **Scan** or enter the separate connection address from the main Wireless debugging page and click **Connect**. Manual entry accepts IPv4 and port. If the address or port changes, end the old session and select the new device.
 
-## Build and check
+**USB to Wi-Fi** is an optional legacy ADB TCP mode. It restarts the selected phone's ADB daemon on port 5555. Only enable it on a private network you control. Return to USB mode with `adb -s ADDRESS:5555 usb` or restart the phone. Disable Wireless debugging when finished.
 
-Flutter 3.47.7, Android SDK 36 with NDK 28.2.13676358, JDK 17, Node 24. Windows requires Visual Studio Desktop development with C++, x64 MSVC, CMake tools, a Windows SDK and plugin symlinks enabled. For a checkout containing an ampersand use a temporary free drive letter, as some batch scripts split paths at that character.
+## Controls and media
 
-From the repository root run `./packaging/build.ps1 -Target Check`. The other targets are `Android` for the debug APK, `Windows` for a release folder and `Installer` for an Inno Setup package. The helper temporarily maps an unused drive when required.
+The top-left buttons collapse the sidebar and open Studio utilities. The sun or moon switches themes and saves the choice on this computer. The bell and the bottom **Activity** button show recent session events. Press Escape to close the drawer. It keeps up to 100 entries in memory and clears them when Studio closes.
 
-For individual commands in PowerShell, using an unused F drive:
+The console starts in dark mode. It bundles Inter, Plus Jakarta Sans and JetBrains Mono for offline use. Theme colors are in `studio/FlylinkStudio/Dark.xaml` and `Light.xaml`, and reusable control styles are in `Controls.xaml`.
+
+- **Audio** defaults to PC monitoring. Android 13+ dual and squad modes request playback duplication. Squad mode leaves voice input on the phone and provides a compatibility checklist. Bluetooth guidance uses PC monitoring through the default Windows audio endpoint. Support depends on Android, game capture policy, headset routing and device firmware. A Windows microphone is not injected into a game. The checklist stores your own test results per model, build and mode under Local AppData.
+- **Monitor** gain, mute, sync and color presets affect live output. Positive sync values delay sound. Negative values delay video. Queue measures decoded frame wait on the PC. It excludes phone encoding, transport and display scanout. OBS sees the shader output. Original MKVs and replay files keep source packets, independent of the live mixer and filters.
+- **Fit** preserves the whole frame on a 16:9 surface. **Fill** crops it. **Native** follows the source dimensions. Drag the gameplay window to reposition it with PC control off. Mouse control is opt-in. Check your game's input policies. Phone camera mode requires Android 12+ and serves as a capture window for OBS.
+- **Record** (Ctrl+Shift+R) arms an MKV at the next video keyframe. Reconnects and resolution changes create separate segments. **Save clip** (Ctrl+Shift+S) writes a keyframe-aligned replay, which can be shorter than the configured duration. A source change can produce two files. The buffer is bounded and cleared at session end. **Screenshot** (Ctrl+Shift+P) requests a source-resolution PNG. Customize these keys in Setup.
+- **Clips** lists files in the Windows Videos folder under Flylink Studio. Refresh after taking a screenshot. Use **Save as MP4** on a finished compatible MKV. **Export 9:16 video** tries NVENC, Quick Sync and AMF before software H.264. It can crop or fit over blur, adjust color and trim in seconds. A 512 MiB free-space guard applies to new captures and exports. Allow additional room for long recordings.
+- **Thermal guard** steps down to 720p60 after three battery readings above 43 °C and restores the selected preset after 15 readings below 40 °C. Readings normally arrive every two seconds. Each change restarts capture. Battery temperature and OS thermal severity are separate. Unavailable data stays blank.
+
+## Build on Windows
+
+Install Git, .NET SDK 10, VS 2022 with Desktop development with C++, CMake and a Windows SDK, plus Inno Setup 6. Use PowerShell from the project root.
 
 ```powershell
-subst.exe F: (Get-Location).Path
-Set-Location F:\app
-flutter doctor -v
-flutter pub get
-flutter analyze
-flutter test --dart-define=PREVIEWS=true
-flutter build apk --debug
-flutter build windows --release
-Set-Location F:\
-npm ci --prefix backend
-npm run check --prefix backend
-npm test --prefix backend
-iscc packaging/Flylink.iss
-Set-Location C:\
-subst.exe F: /D
+winget install --id Genymobile.scrcpy --version 5.0.1 --exact
+winget install --id Gyan.FFmpeg.Shared --version 9.1 --exact
+.\packaging\build.ps1 All
 ```
 
-The widget tests can render Home previews in app/build/previews. These are test renders with desktop fonts. The Android output is app/build/app/outputs/flutter-apk/app-debug.apk. Run the Windows app from the entire app/build/windows/x64/runner/Release folder. The optional Inno Setup 6 script creates dist/Flylink-Setup.exe. Windows distribution requires the VC++ runtime. The installer does not install scrcpy or FFplay.
+Restart the shell if new tools are missing from PATH. Alternatively set `FLYLINK_FFMPEG` to the shared build root containing bin, lib and include. The build checks the server version and SHA-256. It uses a temporary drive mapping when the checkout path contains an ampersand.
 
-For a production Android build provide FLYLINK_KEYSTORE, FLYLINK_STORE_PASSWORD, FLYLINK_KEY_ALIAS and FLYLINK_KEY_PASSWORD as private environment variables. Build with flutter build appbundle --release. Without them the release is unsigned. Do not publish a debug APK. Configure Windows signing using your own certificate before distribution.
+| Target | Output |
+| --- | --- |
+| Icon | Seven-size Windows icon |
+| Engine | Native DLL and test executable |
+| Studio | Self-contained Windows x64 app in `out/studio` |
+| Check | Native and managed tests, then Studio |
+| Installer | Studio and local installer |
+| All | Tests, Studio and installer |
 
-## Self-host internet pairing
+`engine/` contains the C ABI, socket protocol, FFmpeg decoder and muxer, D3D11 renderer and WASAPI monitor. `studio/FlylinkStudio/` contains the WPF console, ADB supervisor, clip tools and settings. Launch from the published directory so the native DLL, shader, FFmpeg and tools are present.
 
-Use an isolated Linux host with a public IPv4 address, Docker Compose and DNS. In infrastructure, create an untracked .env with DOMAIN and a random high-entropy TURN_SECRET. Start with docker compose up -d. Allow HTTPS and ACME on TCP 80/443, TURN on 3478 TCP/UDP and UDP 49160–49359 for relays. Restrict relay egress to public networks, blocking private, local, link-local, metadata and internal services at the firewall. Keep port 8787 loopback-only. The proxy overwrites X-Real-IP. Do not enable TRUST_PROXY for a directly exposed Node listener.
+## Verification and release status
 
-Use wss://your-domain/pair in Settings or set SIGNAL_URL with --dart-define at build time. Check /health, expiry, wrong codes and a forced TURN connection before launch. The server keeps rooms in process memory, limits connection attempts and issues short-lived TURN credentials. It stores no files. Relays incur bandwidth costs. Monitor quotas, rate limits, usage and uptime. Do not log pairing codes, media or clipboard data.
+The native fixture streams synthetic H.264 and stereo PCM over loopback, delays the first frame, tests a stall and reconnects with Opus audio only. It compiles the shader, renders frames, saves a PNG, records and replays MKV, verifies decoding and probes a truncated file. Managed tests cover discovery, options, device health, retry timing, process ownership, preferences, ABI sizes and export arguments.
 
-## Release gates
+For optional end-to-end checks, start a dedicated disposable Android emulator. After building Studio run `dotnet run --project studio/EmulatorCheck -c Release -- emulator-5582` with its actual serial. This captures the emulator display and audio, terminates the test's own Android server to test recovery, then saves local files under `out/emulator`. Never run this against private content.
 
-- Verify Android 10, 11, 14+ and at least two manufacturers with a physical Windows PC. Check notification and capture revocation, rotation, unsupported games, Wi-Fi reconnect, USB removal and more than one adapter.
-- Test multiple files, empty files, cancellation, disk full, interruptions and retry of a 10 GB file. Verify SHA-256 on both devices. History clearing does not delete downloads. Uninstalling the phone app deletes its private files.
-- Measure median and 95th percentile end-to-end delay with an external clocked audio impulse and visual flash over USB and Wi-Fi. The goals are 40/70 ms audio and 70/100 ms video respectively. Test 720p30, 1080p60, thermal throttling and two hours of OBS recording. Inspect drift, dropouts and memory. No latency figures have been measured yet.
-- Run an independent security review of pairing, file handling and the relay deployment before opening it to the public. No live service or release credentials are included.
+Before release, verify USB and Wi-Fi on physical Android 11–16 phones, orientation, camera, OEM audio restrictions, game/squad mic behavior, OBS survival, disk errors, repeated reconnects and cleanup. Measure end-to-end latency, CPU, 60-second clip save time, reconnect time and three-hour drift. Performance targets in the [plan](plan/FLYLINK_STUDIO_IMPLEMENTATION_PLAN.md) are acceptance criteria pending device measurements.
+
+This local build is unsigned. Review [third-party notices](THIRD_PARTY_NOTICES.txt), the GPL-enabled FFmpeg build, corresponding-source requirements, platform tool redistribution and the project license before publishing. CI builds and checks locally on the runner and does not publish binaries.
+
+The older transfer project is preserved at local tag `v1-legacy-transfer` (43a360b). Its app, backend and infrastructure directories are excluded from Studio builds.

@@ -1,0 +1,12 @@
+R_DEF: Internal format may change without notice
+local
+color accent
+color card
+color danger
+color ink
+color meta
+color shell
+color success
+color well
+drawable flylink
+style StudioTheme

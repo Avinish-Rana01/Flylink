@@ -1,0 +1,31 @@
+Flylink Studio | Development build for local evaluation
+
+scrcpy-server 5.0.1
+Copyright Genymobile and contributors. Apache License 2.0.
+https://github.com/Genymobile/scrcpy/tree/v5.0.1
+Unmodified server. See tools/LICENSE.txt.
+
+Android Debug Bridge (adb.exe, AdbWinApi.dll, AdbWinUsbApi.dll)
+Android Open Source Project and Google. Platform tools from the scrcpy Windows distribution.
+https://android.googlesource.com/platform/packages/modules/adb/
+https://developer.android.com/tools/releases/platform-tools
+Review the terms and notices for the exact binaries before redistribution.
+
+FFmpeg shared build by Gyan (including FFmpeg, FFprobe and shared libraries)
+Copyright the FFmpeg developers and contributors. See the accompanying LICENSE file.
+https://www.gyan.dev/ffmpeg/builds/
+https://ffmpeg.org/
+This build uses GPL-enabled libraries. Review licensing for the complete linked
+application, supply corresponding source including modifications and build
+instructions and preserve all required notices before any public distribution.
+
+Microsoft .NET and Windows Desktop runtime
+Copyright Microsoft and contributors. See the accompanying .NET notices.
+https://github.com/dotnet/runtime
+https://github.com/dotnet/wpf
+
+No public distribution license for Flylink Studio is granted by this notice.
+
+Inter, Plus Jakarta Sans and JetBrains Mono
+Static typefaces from https://github.com/expo/google-fonts
+SIL Open Font License 1.1. See Assets/Fonts/*-OFL.txt for copyright and terms.

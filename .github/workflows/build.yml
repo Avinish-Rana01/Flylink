@@ -1,40 +1,36 @@
-name: Flylink checks
+name: Flylink Studio
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  build:
+  windows:
     runs-on: windows-2022
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          node-version: 24
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.47.7'
-          cache: true
-      - run: npm ci --prefix backend
-      - run: npm run check --prefix backend
-      - run: npm test --prefix backend
-      - run: flutter pub get
-        working-directory: app
-      - run: flutter analyze
-        working-directory: app
-      - run: flutter test
-        working-directory: app
-      - run: flutter build apk --debug
-        working-directory: app
-      - run: flutter build windows --release
-        working-directory: app
-      - run: iscc packaging/Flylink.iss
-      - uses: actions/upload-artifact@v4
-        with:
-          name: flylink-test-builds
-          path: |
-            dist/Flylink-Setup.exe
-            app/build/app/outputs/flutter-apk/app-debug.apk
+          dotnet-version: '10.0.x'
+      - name: Install pinned media dependencies
+        shell: pwsh
+        run: |
+          function Expand-VerifiedTool($url, $hash) {
+            $zip = Join-Path $env:RUNNER_TEMP ($url.Split('/')[-1])
+            Invoke-WebRequest -Uri $url -OutFile $zip
+            if ((Get-FileHash -LiteralPath $zip).Hash -ne $hash) { throw "Hash mismatch for $url" }
+            Expand-Archive -LiteralPath $zip -DestinationPath $env:RUNNER_TEMP
+          }
+          Expand-VerifiedTool 'https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win64-v5.0.1.zip' 'B12A2C4EE8BE317422451FC7DCF8EE20A71B5EA7EF9AD73DDD825A25316227A5'
+          Expand-VerifiedTool 'https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build-shared.zip' 'D010A19B78D5EAE62DCA8D4C7F195ACD56DAE8ED6FB85F72821EDD9437DA2898'
+          Add-Content $env:GITHUB_PATH "$env:RUNNER_TEMP\scrcpy-win64-v5.0.1"
+          Add-Content $env:GITHUB_ENV "FLYLINK_FFMPEG=$env:RUNNER_TEMP\ffmpeg-9.1-full_build-shared"
+          if (!(Test-Path 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')) { choco install innosetup --yes --no-progress }
+      - name: Compile, test and package for local evaluation
+        shell: pwsh
+        run: .\packaging\build.ps1 All
+      - name: Check installer and app
+        shell: pwsh
+        run: |
+          Get-FileHash dist/Studio/Flylink-Setup.exe
+          $preview = Start-Process -FilePath .\out\studio\FlylinkStudio.exe -ArgumentList '--preview out' -PassThru -WindowStyle Hidden -Wait
+          if ($preview.ExitCode -or !(Test-Path out/page2.png)) { throw 'WPF preview failed' }

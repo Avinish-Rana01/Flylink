@@ -1,0 +1,4 @@
+#Thu Dec 17 18:33:53 IST 2026
+base.0=F\:\\companion\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
+renamed.0=classes.dex
+path.0=classes.dex

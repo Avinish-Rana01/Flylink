@@ -1,8 +1,0 @@
-dev.flylink.companion.app-pngs-0 F:\companion\app\build\generated\res\pngs\release
-dev.flylink.companion.app-updated_navigation_xml-1 F:\companion\app\build\generated\updated_navigation_xml\release
-dev.flylink.companion.app-packageReleaseResources-2 F:\companion\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
-dev.flylink.companion.app-packageReleaseResources-3 F:\companion\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
-dev.flylink.companion.app-merged-not-compiled-resources-4 F:\companion\app\build\intermediates\merged-not-compiled-resources\release
-dev.flylink.companion.app-release-5 F:\companion\app\build\intermediates\merged_res\release\mergeReleaseResources
-dev.flylink.companion.app-main-6 F:\companion\app\src\main\res
-dev.flylink.companion.app-release-7 F:\companion\app\src\release\res

@@ -217,6 +217,7 @@ public partial class MainWindow : Window
                 Devices.ItemsSource = list;
                 Devices.SelectedItem = list.FirstOrDefault(x => x.Serial == keep) ?? list.FirstOrDefault(x => x.State == "device") ?? list.FirstOrDefault();
             }
+            Devices.IsEnabled = list.Length > 0;
             DeviceChanged(this, null);
         }
         catch (Exception ex) { if (!closing) Note(ex.Message); }

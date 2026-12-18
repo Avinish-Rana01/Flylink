@@ -16,7 +16,9 @@ OutputDir=..\dist\Studio
 OutputBaseFilename=Flylink-Setup
 SetupIconFile=..\studio\FlylinkStudio\Assets\flylink.ico
 UninstallDisplayIcon={app}\FlylinkStudio.exe
-CloseApplicationsFilter=FlylinkStudio.exe
+CloseApplications=yes
+CloseApplicationsFilter=FlylinkStudio.exe,adb.exe,*.dll
+RestartApplications=no
 
 [Files]
 Source: "..\out\studio\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion; Excludes: "*.pdb"

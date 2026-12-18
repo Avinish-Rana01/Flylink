@@ -311,7 +311,7 @@
                               </Viewbox>
                             </Button>
                             <Grid>
-                              <ComboBox x:Name="Devices" SelectionChanged="DeviceChanged"/>
+                              <ComboBox x:Name="Devices" SelectionChanged="DeviceChanged" IsEnabled="False"/>
                               <TextBlock x:Name="NoDevice" Text="No phone detected" Foreground="{DynamicResource Meta}" Margin="12,0" IsHitTestVisible="False"/>
                             </Grid>
                           </DockPanel>
